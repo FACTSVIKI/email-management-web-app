@@ -61,6 +61,9 @@ example /home/anna. Don't go into public_html.
 4. Start the app
 ----------------
 
+Finish step 3 first. If the files are missing, cPanel puts a sample of its own into
+the folder.
+
 In cPanel, open "Setup Node.js App" and press "Create Application".
 
   - Node.js version:           24 (22 and 26 work too)
@@ -136,8 +139,12 @@ to www.inbox.yourdomain.com
         RewriteEngine Off
 
 "It works!" and the version of Node.js
-    "Application root" leads to the wrong folder. It has to be the one that holds
-    app.js, server and web.
+    This is the sample of cPanel. In File Manager, look into the folder nightpost.
+      - No server and web in it: the application was created before the files were
+        there. Delete app.js in this folder and do step 3. Then press "Restart" in
+        "Setup Node.js App", wait ten seconds and open the site again.
+      - They are there: "Application root" leads to another folder. Edit the
+        application in "Setup Node.js App", write  nightpost  and save.
 
 An error such as 503, or a page that says what is wrong with the site
     Press "Restart" in "Setup Node.js App". The reason is in the file
@@ -171,9 +178,10 @@ Later
 -----
 
 Update
-    Upload the new nightpost-cpanel.zip to the same place and extract it there
-    again. Then press "Restart" in "Setup Node.js App". Your people, mailboxes and
-    settings stay.
+    In File Manager, open the folder nightpost and delete app.js, server and web.
+    Never delete data, because it holds the key to the saved passwords. Then do step
+    3 with the new nightpost-cpanel.zip and press "Restart" in "Setup Node.js App".
+    Your people, mailboxes and settings stay.
 
 Backup
     In cPanel, open "Backup". Download "Home Directory", and click the database
