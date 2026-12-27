@@ -1,0 +1,329 @@
+.envelope {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.envelope path {
+  transition: fill 0.6s;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr);
+  gap: var(--gap);
+  height: 100dvh;
+  padding: var(--gap);
+}
+.panes {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.panel > .scroll {
+  flex: 1;
+  min-height: 0;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 66px;
+  padding: 13px 14px 11px 22px;
+  flex-shrink: 0;
+}
+.panel-head h1 {
+  min-width: 0;
+}
+.panel-body {
+  padding: 4px 22px 28px;
+}
+.page {
+  max-width: 940px;
+}
+
+/* ---------- Sidebar ---------- */
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font: 640 21px/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+.side-top {
+  padding: 16px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.side-top .brand {
+  padding: 0 6px;
+  text-decoration: none;
+  height: 32px;
+  border-radius: var(--r-small);
+}
+.side-nav {
+  padding: 2px 10px;
+}
+.side-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 37px;
+  padding: 6px 10px;
+  border-radius: var(--r-ctl);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 520;
+  transition: color 0.16s;
+}
+.side-item > * {
+  position: relative;
+}
+@media (hover: hover) {
+  .side-item:hover {
+    color: var(--ink);
+    background: rgb(255 255 255 / 0.055);
+  }
+}
+.side-item[aria-current='page'],
+.side-item[data-on='true'] {
+  color: var(--ink);
+}
+.side-item .glide {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fill-2);
+}
+.side-item .count {
+  color: var(--ink);
+}
+.side-item > svg {
+  flex-shrink: 0;
+}
+.side-more {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 10px 14px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.side-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding: 6px 4px 2px 10px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.side-sub {
+  overflow: hidden;
+}
+.side-sub .side-item {
+  min-height: 33px;
+  padding-left: 30px;
+  font-size: 14.5px;
+}
+.side-item .fold {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px -4px -4px 0;
+  border-radius: var(--r-small);
+  transition: rotate 0.2s var(--ease);
+}
+@media (hover: hover) {
+  .side-item .fold:hover {
+    background: var(--fill-2);
+  }
+}
+/* With a mouse, the arrow takes the place of the count, which leaves room for the address. It is only
+   out of sight: with display: none, the Tab key would never get to it. */
+@media (hover: hover) {
+  .side-item:not(:hover, :focus-visible, :has(:focus-visible)) .fold[aria-expanded='false'] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .side-item:is(:hover, :focus-visible, :has(:focus-visible)):has(.fold) .count {
+    display: none;
+  }
+}
+.side-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+}
+.side-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: var(--r-ctl);
+  font-size: 14.5px;
+}
+@media (hover: hover) {
+  .side-me:hover {
+    background: var(--fill);
+  }
+}
+.badge-dot {
+  position: relative;
+}
+.badge-dot::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Phones ---------- */
+.tabs {
+  display: none;
+}
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(0 0 0 / 0.5);
+}
+/* These lie over a page full of text, so their glass is darker: nothing may shine through at the edges. */
+.drawer .side {
+  --tint: 0.82;
+  width: min(316px, 86vw);
+  height: 100%;
+  border-radius: 0 var(--r-panel) var(--r-panel) 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.only-narrow {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .app {
+    grid-template-columns: 218px minmax(0, 1fr);
+  }
+}
+@media (max-width: 759px) {
+  :root {
+    --gap: 6px;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    padding: max(var(--gap), env(safe-area-inset-top)) var(--gap) 0;
+    gap: 0;
+  }
+  .app > .side {
+    display: none;
+  }
+  .panes {
+    flex: 1;
+    height: auto;
+  }
+  .only-narrow {
+    display: inline-grid;
+  }
+  .panel-head {
+    padding: 10px 8px 8px 16px;
+    min-height: 58px;
+  }
+  .panel-head:has(> .only-narrow:first-child) {
+    padding-left: 6px;
+  }
+  .panel-body {
+    padding: 4px 16px 24px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    margin-top: var(--gap);
+    padding: 5px 4px max(6px, env(safe-area-inset-bottom));
+    border-radius: var(--r-panel) var(--r-panel) 0 0;
+  }
+  .tabs a,
+  .tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 12px;
+    font-weight: 540;
+    color: var(--ink-2);
+    text-decoration: none;
+    border-radius: var(--r-ctl);
+    min-width: 0;
+  }
+  .tabs a[aria-current='page'] {
+    color: var(--ink);
+  }
+  .tabs .write {
+    justify-self: center;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-panel);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .tabs span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.splash {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+}
+.full {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}

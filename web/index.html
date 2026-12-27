@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nightpost</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <style>
+      html { background: #000 }
+      /* Only seen when the files of the app don't arrive, for example because it was put into a folder of another site. */
+      .late { max-width: 30rem; margin: 22vh auto; padding: 0 24px; color: #fff; font: 16px/1.6 system-ui, sans-serif; visibility: hidden; animation: late 0s 10s forwards }
+      @keyframes late { to { visibility: visible } }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <p class="late">This is taking longer than usual. Reload the page if nothing happens.<br /><br />If you have just set up this site: it needs an address of its own, such as inbox.example.com. It does not work in a folder of another site.</p>
+    </div>
+    <noscript>This app needs JavaScript. Turn it on in your browser and reload the page.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

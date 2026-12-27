@@ -1,0 +1,271 @@
+:root {
+  color-scheme: dark;
+  --font: 'Wix Madefor Text Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --display: 'Wix Madefor Display Variable', var(--font);
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  --ink: #fff;
+  --ink-2: rgb(255 255 255 / 0.76);
+  --ink-3: rgb(255 255 255 / 0.62);
+  --line: rgb(255 255 255 / 0.12);
+  --fill: rgb(255 255 255 / 0.08);
+  --fill-2: rgb(255 255 255 / 0.13);
+  --fill-3: rgb(255 255 255 / 0.2);
+
+  /* The administrator can change these; lib/site.ts sets them on <html>. */
+  --accent: #fff;
+  --on-accent: #000;
+  --blur: 46px;
+  --tint: 0.52;
+  --r-panel: 14px;
+  --r-box: 10px;
+  --r-ctl: 9px;
+  --r-small: 6px;
+  /* For controls that can be several lines high. Fully round ends would cut into their text. */
+  --r-tall: min(var(--r-ctl), 16px);
+
+  /* Kept for the verified tick alone. */
+  --tick: #2b9bff;
+  --good: #2fc765;
+  --warn: #fbb315;
+  --bad: #ff6b62;
+  --bad-fill: #dc3c3d;
+
+  --gap: 10px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  background: #000;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  background: #000;
+  color: var(--ink);
+  font: 400 15px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+/* Holding a finger selects these. The browser would also select their text, or offer its own menu. */
+@media (hover: none) {
+  .message,
+  .tile,
+  .folder-tile,
+  .file-row {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+#app {
+  height: 100dvh;
+  isolation: isolate;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: inherit;
+}
+img,
+svg,
+video,
+iframe {
+  display: block;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 27px;
+  font-weight: 640;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 620;
+}
+h3 {
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.008em;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+::selection {
+  background: rgb(255 255 255 / 0.28);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.24) transparent;
+}
+[hidden] {
+  display: none !important;
+}
+
+.glass {
+  position: relative;
+  background: rgb(0 0 0 / var(--tint));
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+  border-radius: var(--r-panel);
+  /* The edge that catches the light: brighter along the top, faint all round. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.17),
+    inset 0 0 0 1px rgb(255 255 255 / 0.075);
+}
+/* Menus, dialogs and notes float above other glass, so they are lighter and more solid. */
+.glass-high {
+  background: rgb(30 30 32 / 0.74);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 18px 60px rgb(0 0 0 / 0.55);
+}
+@media (max-width: 759px) {
+  .glass-high {
+    background: rgb(27 27 29 / 0.88);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(12 12 13 / 0.94);
+  }
+  .glass-high {
+    background: #1e1e20;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #0b0b0c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass-high {
+    background: #1e1e20;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2: #fff;
+    --ink-3: rgb(255 255 255 / 0.85);
+    --line: rgb(255 255 255 / 0.4);
+    --tint: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Small helpers used all over */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.dim {
+  color: var(--ink-2);
+}
+.faint {
+  color: var(--ink-3);
+}
+.small {
+  font-size: 13.5px;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.prose {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+.end {
+  margin-left: auto;
+}

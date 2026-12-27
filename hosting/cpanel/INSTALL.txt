@@ -1,0 +1,233 @@
+Nightpost on cPanel hosting
+===========================
+
+
+Before you start
+----------------
+
+In cPanel, type  node  into the search box. You need "Setup Node.js App", and it
+must offer Node.js 22 or newer.
+
+If it is not there, look for "Application Manager". If that is missing too, ask your
+hosting company to switch one of them on. Not every plan has them, and without them
+this app can't run there.
+
+You don't need a terminal, SSH or npm.
+
+
+1. An address for the app
+-------------------------
+
+In cPanel, open "Domains" and press "Create A New Domain".
+
+  - If you are asked for a type, choose "Registered Domain".
+  - Domain: a new name in front of your own domain, for example
+        inbox.yourdomain.com
+  - Take the tick out of "Share document root". More boxes appear, already filled
+    in. Leave them as they are.
+  - Press "Submit".
+
+Don't use mail.yourdomain.com, because cPanel needs that name itself.
+Don't use a folder such as yourdomain.com/inbox. The app doesn't work in a folder.
+
+
+2. A database
+-------------
+
+In cPanel, open "Database Wizard". Older versions call it "MySQL Database Wizard".
+
+  - New Database:  mail
+    Press "Next Step".
+  - Username:  mail
+    Press "Password Generator", use the password it makes, and keep it in a safe
+    place. Press "Create User".
+  - Tick "ALL PRIVILEGES" and press "Next Step".
+
+cPanel puts the name of your account in front. If your account is called anna,
+the database and its user are both called  anna_mail
+
+
+3. The files
+------------
+
+In cPanel, open "File Manager". On the left, click the folder at the very top, for
+example /home/anna. Don't go into public_html.
+
+  - Press "Upload" and choose nightpost-cpanel.zip. When it is complete, go back.
+  - Click nightpost-cpanel.zip once, press "Extract" and confirm.
+  - Now there is a folder called  nightpost  . You can delete the zip file.
+
+
+4. Start the app
+----------------
+
+In cPanel, open "Setup Node.js App" and press "Create Application".
+
+  - Node.js version:           24 (22 and 26 work too)
+  - Application mode:          Production
+  - Application root:          nightpost
+  - Application URL:           choose inbox.yourdomain.com and leave the box
+                               beside it empty
+  - Application startup file:  app.js
+
+Press "Create". You don't need "Run NPM Install".
+
+(Some hosting companies have "Application Manager" instead. There, press "Register
+Application" and fill in: any name, the domain inbox.yourdomain.com, the base URL /
+and the path nightpost. Choose "Production" and press "Deploy". If the site then
+opens with http:// but not with https://, ask them to add it for https too.)
+
+
+5. Set it up in your browser
+----------------------------
+
+Open  https://inbox.yourdomain.com
+
+cPanel gets the certificate for https by itself. That can take a few minutes, or
+some hours. If your browser warns you, wait. If cPanel shows a button "Run AutoSSL"
+under "SSL/TLS Status", you can press it to make it faster.
+
+  - Enter the database, its user and the password from step 2.
+  - Enter your name, your email address and a new password. With these you sign
+    in as the administrator.
+  - At the end, the app tests whether your hosting company lets it connect to
+    Gmail, Yahoo and Yandex. If not, the page shows a message. Copy it and send
+    it to your hosting company.
+
+
+6. Connect your mailboxes
+-------------------------
+
+In the app, open "Settings", then "Mailboxes". Gmail, Yahoo and Yandex need an app
+password there, not your normal password. The app shows you how to get one.
+
+Then look at these places in the admin panel:
+
+  - "Customize": the name, the logo and the colors.
+  - "Settings", "Who can join": who may sign up.
+  - "Settings", "Outgoing mail of this site": the mailbox that sends password
+    resets and invitations. A mailbox of your own domain is best. You make one in
+    cPanel under "Email Accounts".
+
+
+If something is not right
+-------------------------
+
+The address doesn't open at all
+    A new address can need some hours. If your domain is managed somewhere else,
+    for example at Cloudflare, add the address there: type A, name inbox, and the
+    IP address that cPanel shows under "General Information".
+
+"Index of /", or a page of your hosting company
+    In cPanel, open "Domains". In the row of your address, click the path under
+    "Document Root", and delete index.html or index.php in that folder. Then stop
+    and start the application in "Setup Node.js App".
+
+Your main website opens instead, or "Internal Server Error", or the address changes
+to www.inbox.yourdomain.com
+    The folder of the new address lies inside the folder of your main website, so the
+    rules of that website count there too. The app keeps them out by itself, except
+    when they already stop its very first page. Then do it by hand:
+    In cPanel, open "Domains". In the row of your address, click the path under
+    "Document Root". In File Manager, press "Settings", tick "Show Hidden Files
+    (dotfiles)" and save. Click the file  .htaccess  once and press "Edit". (If it is
+    not there, make it with "+ File".) Write this line above all the others and save:
+
+        RewriteEngine Off
+
+"It works!" and the version of Node.js
+    "Application root" leads to the wrong folder. It has to be the one that holds
+    app.js, server and web.
+
+An error such as 503, or a page that says what is wrong with the site
+    Press "Restart" in "Setup Node.js App". The reason is in the file
+    nightpost/data/log.txt, or else in nightpost/stderr.log.
+
+"This site needs a newer Node.js"
+    Edit the application in "Setup Node.js App", choose version 24 and save.
+
+A black page, or "This is taking longer than usual"
+    The app needs an address of its own. In "Setup Node.js App", choose
+    inbox.yourdomain.com and leave the box beside it empty. If that is right already,
+    do the same as under "Your main website opens instead".
+
+Mail doesn't arrive or can't be sent
+    In the admin panel, open "Settings", go to "Connections to mail services" and
+    press "Check now". It shows what your hosting company blocks, and a message
+    that you can send them.
+
+"This is larger than the server lets through"
+    Your hosting company limits how much can be sent at once. Ask for more. With
+    Apache the limit is SecRequestBodyLimit (ModSecurity), with LiteSpeed it is
+    "Max Request Body Size".
+
+The first page takes a moment
+    That is normal. The server stops the app while nobody uses it and starts it
+    with the next visit. No mail is lost: it stays with Gmail and the others, and
+    the app fetches it then.
+
+
+Later
+-----
+
+Update
+    Upload the new nightpost-cpanel.zip to the same place and extract it there
+    again. Then press "Restart" in "Setup Node.js App". Your people, mailboxes and
+    settings stay.
+
+Backup
+    In cPanel, open "Backup". Download "Home Directory", and click the database
+    under "Databases". Keep both together in a safe place. The folder
+    nightpost/data holds the key to the saved passwords. Without it, the password
+    of every mailbox has to be entered again.
+
+Move to another hosting account
+    Do steps 1 to 4 there. Copy the old folder nightpost/data over the new one,
+    but without config.txt, and import the database. Then open the site and enter
+    the new database. The app finds everything again.
+
+You lost the administrator's password
+    In File Manager, open the folder nightpost and make a file with the name
+    reset-password.txt. Write two lines into it:
+
+        you@example.com
+        your-new-password
+
+    Save it, open your site, wait ten seconds, and sign in with the new password.
+    2-step verification is off for you then. The app deletes the file itself.
+
+
+Google Drive, and Gmail with one click
+--------------------------------------
+
+You don't need this at first. Gmail works with app passwords, and files are kept
+inside the mailbox, in a folder called "File storage".
+
+To work with everything in Google Drive, make a Google client of your own:
+
+  1. Open console.cloud.google.com and create a project. In the API library, switch
+     on "Gmail API" and "Google Drive API".
+  2. Open "Google Auth Platform" and fill in "Branding". Under "Audience", choose
+     "External" and add everyone who will use it as a test user.
+  3. Under "Data Access", add these two scopes:
+         https://mail.google.com/
+         https://www.googleapis.com/auth/drive
+  4. Under "Clients", create a client of the type "Web application". The redirect
+     address is shown in your admin panel under "Settings", "Google".
+  5. Copy the client ID and the secret into the same place in the admin panel.
+
+While Google calls your client "Testing", every connection ends after 7 days.
+"In production" without a review, up to 100 people can use it, and Google shows
+each of them a warning first. For everyone else, Google has to review your site.
+That can take several weeks and includes a security assessment every 12 months.
+
+
+Settings for special cases
+--------------------------
+
+Add them in "Setup Node.js App" with "Add Variable" and press "Restart".
+
+    TRUST_PROXY   2                    if your address runs through Cloudflare
+                                       (the orange cloud is on)
+    DB_HOST       the server's name    if your hosting company keeps databases on
+                                       another server
