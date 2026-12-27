@@ -54,8 +54,10 @@ In cPanel, open "File Manager". On the left, click the folder at the very top, f
 example /home/anna. Don't go into public_html.
 
   - Press "Upload" and choose nightpost-cpanel.zip. When it is complete, go back.
-  - Click nightpost-cpanel.zip once, press "Extract" and confirm.
-  - Now there is a folder called  nightpost  . You can delete the zip file.
+  - Click nightpost-cpanel.zip once and press "Extract". Leave the path in the box as
+    it is, and confirm.
+  - Now there is a folder called  nightpost  that holds app.js, server and web. You
+    can delete the zip file.
 
 
 4. Start the app
@@ -139,12 +141,13 @@ to www.inbox.yourdomain.com
         RewriteEngine Off
 
 "It works!" and the version of Node.js
-    This is the sample of cPanel. In File Manager, look into the folder nightpost.
-      - No server and web in it: the application was created before the files were
-        there. Delete app.js in this folder and do step 3. Then press "Restart" in
-        "Setup Node.js App", wait ten seconds and open the site again.
-      - They are there: "Application root" leads to another folder. Edit the
-        application in "Setup Node.js App", write  nightpost  and save.
+    This is the sample of cPanel, not the app.
+      - In File Manager, open the folder nightpost, delete app.js and do step 3 again.
+        Afterwards app.js, server and web have to be in nightpost.
+      - In "Setup Node.js App", press "Restart", the round arrow under "Actions". Wait
+        ten seconds and open the site again.
+      - If the sample is still there, "Application root" leads to another folder. Edit
+        the application, write  nightpost  and save.
 
 An error such as 503, or a page that says what is wrong with the site
     Press "Restart" in "Setup Node.js App". The reason is in the file
